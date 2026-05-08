@@ -1,0 +1,757 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quantum Nexus Technologies</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#0b1020;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999;
+      background:rgba(10,15,35,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container{
+      width:90%;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:800;
+      color:#4fd1ff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:#d8e3ff;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:#4fd1ff;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 20px 80px;
+      background:
+      radial-gradient(circle at top left,#1c2d72,transparent 30%),
+      radial-gradient(circle at bottom right,#008cff,transparent 25%),
+      #0b1020;
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero span{
+      color:#4fd1ff;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      color:#b7c4e0;
+      margin-bottom:35px;
+      line-height:1.8;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border-radius:12px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn-primary{
+      background:#4fd1ff;
+      color:#07111f;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      border:1px solid #4fd1ff;
+      color:#4fd1ff;
+    }
+
+    .btn-secondary:hover{
+      background:#4fd1ff;
+      color:#07111f;
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      font-size:2.5rem;
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:#a9b6d3;
+      max-width:700px;
+      margin:auto;
+      margin-bottom:60px;
+      line-height:1.7;
+    }
+
+    /* DEPARTMENTS */
+
+    .departments{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#111936;
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:20px;
+      padding:35px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:#4fd1ff;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#4fd1ff;
+      font-size:1.4rem;
+    }
+
+    .card p{
+      color:#b7c4e0;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .mini-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .mini-links a{
+      background:#172246;
+      padding:8px 14px;
+      border-radius:10px;
+      font-size:0.9rem;
+      color:#dbe6ff;
+      transition:0.3s;
+    }
+
+    .mini-links a:hover{
+      background:#4fd1ff;
+      color:#07111f;
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .service-box{
+      background:#111936;
+      padding:30px;
+      border-radius:18px;
+      border-left:4px solid #4fd1ff;
+    }
+
+    .service-box h4{
+      margin-bottom:12px;
+      font-size:1.2rem;
+    }
+
+    .service-box p{
+      color:#b7c4e0;
+      line-height:1.6;
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .portfolio-item{
+      background:#111936;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .portfolio-item:hover{
+      transform:scale(1.02);
+    }
+
+    .portfolio-image{
+      height:200px;
+      background:linear-gradient(135deg,#4fd1ff,#1d4ed8);
+    }
+
+    .portfolio-content{
+      padding:25px;
+    }
+
+    .portfolio-content h4{
+      margin-bottom:10px;
+    }
+
+    .portfolio-content p{
+      color:#b7c4e0;
+      line-height:1.6;
+    }
+
+    /* BLOGS */
+
+    .blog-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .blog-card{
+      background:#111936;
+      border-radius:20px;
+      padding:30px;
+    }
+
+    .blog-card h4{
+      margin-bottom:15px;
+      color:#4fd1ff;
+    }
+
+    .blog-card p{
+      color:#b7c4e0;
+      line-height:1.7;
+      margin-bottom:15px;
+    }
+
+    /* CONTACT */
+
+    .contact-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-box{
+      background:#111936;
+      padding:40px;
+      border-radius:20px;
+    }
+
+    .contact-box h3{
+      margin-bottom:20px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:15px;
+      margin-bottom:18px;
+      border:none;
+      border-radius:10px;
+      background:#1b2850;
+      color:white;
+      font-family:inherit;
+    }
+
+    textarea{
+      resize:none;
+      height:140px;
+    }
+
+    button{
+      border:none;
+      cursor:pointer;
+    }
+
+    footer{
+      text-align:center;
+      padding:40px 20px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#9fb0d0;
+    }
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:2.7rem;
+      }
+
+      .contact-container{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Quantum Nexus</div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#departments">Departments</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>
+        Building the Future with
+        <span>AI, IoT, Physics & Finance</span>
+      </h1>
+
+      <p>
+        Quantum Nexus Technologies is a next-generation multi-purpose
+        technology company creating intelligent systems, IoT devices,
+        AI-driven applications, advanced physics-based products,
+        enterprise software, and hedge-fund technologies.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#departments" class="btn btn-primary">
+          Explore Divisions
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <h2 class="section-title">About Our Company</h2>
+
+    <p class="section-subtitle">
+      We combine cutting-edge artificial intelligence, embedded systems,
+      computational physics, quantitative finance, and enterprise software
+      engineering to create scalable solutions for industries worldwide.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-box">
+        <h4>Innovation Driven</h4>
+        <p>
+          We engineer future-ready technologies powered by research,
+          automation, machine learning, and smart infrastructure.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Research & Development</h4>
+        <p>
+          Our teams specialize in AI models, quantum-inspired systems,
+          hardware-software integration, and predictive analytics.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Global Vision</h4>
+        <p>
+          We design products and platforms that scale internationally
+          across finance, healthcare, robotics, manufacturing, and defense.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+
+  <section id="departments">
+    <h2 class="section-title">Company Divisions</h2>
+
+    <p class="section-subtitle">
+      Each department operates independently with dedicated products,
+      services, research initiatives, and technology teams.
+    </p>
+
+    <div class="departments">
+
+      <div class="card">
+        <h3>IoT Division</h3>
+        <p>
+          Smart devices, embedded systems, automation platforms,
+          industrial monitoring systems, and sensor-based technologies.
+        </p>
+
+        <div class="mini-links">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blogs</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>AI Division</h3>
+        <p>
+          Machine learning systems, computer vision, LLM applications,
+          AI assistants, predictive analytics, and intelligent automation.
+        </p>
+
+        <div class="mini-links">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blogs</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Software Division</h3>
+        <p>
+          Web applications, enterprise systems, cloud infrastructure,
+          cybersecurity solutions, and scalable backend engineering.
+        </p>
+
+        <div class="mini-links">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blogs</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Physics Division</h3>
+        <p>
+          Computational physics systems, scientific simulations,
+          energy technologies, quantum computing research, and R&D labs.
+        </p>
+
+        <div class="mini-links">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blogs</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quant Finance Division</h3>
+        <p>
+          Hedge-fund infrastructure, algorithmic trading systems,
+          risk analytics, AI-driven market forecasting, and fintech tools.
+        </p>
+
+        <div class="mini-links">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Portfolio</a>
+          <a href="#">Blogs</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+    <h2 class="section-title">Core Services</h2>
+
+    <div class="services-grid">
+
+      <div class="service-box">
+        <h4>Embedded Systems</h4>
+        <p>
+          Microcontroller programming, firmware engineering,
+          sensor integration, and smart electronics.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>AI Development</h4>
+        <p>
+          Neural networks, NLP, computer vision,
+          generative AI systems, and automation platforms.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Software Engineering</h4>
+        <p>
+          Full-stack web development using Python,
+          JavaScript, C++, cloud systems, and APIs.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Quantitative Finance</h4>
+        <p>
+          Trading algorithms, financial modeling,
+          data analytics, and hedge-fund technologies.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Physics Simulation</h4>
+        <p>
+          Scientific computing, computational modeling,
+          and advanced simulation systems.
+        </p>
+      </div>
+
+      <div class="service-box">
+        <h4>Research Consulting</h4>
+        <p>
+          Technical consulting for startups,
+          universities, laboratories, and enterprises.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+
+  <section id="portfolio">
+    <h2 class="section-title">Portfolio</h2>
+
+    <div class="portfolio-grid">
+
+      <div class="portfolio-item">
+        <div class="portfolio-image"></div>
+
+        <div class="portfolio-content">
+          <h4>Smart Industrial IoT Platform</h4>
+
+          <p>
+            Real-time industrial monitoring platform using
+            embedded sensors and AI analytics.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-image"></div>
+
+        <div class="portfolio-content">
+          <h4>AI Trading System</h4>
+
+          <p>
+            Deep-learning-based quantitative trading engine
+            with predictive financial analytics.
+          </p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-image"></div>
+
+        <div class="portfolio-content">
+          <h4>Physics Simulation Engine</h4>
+
+          <p>
+            High-performance computational physics framework
+            for scientific and engineering simulations.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOGS -->
+
+  <section id="blogs">
+    <h2 class="section-title">Latest Blogs</h2>
+
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <h4>The Future of AI + IoT Integration</h4>
+
+        <p>
+          Exploring how intelligent embedded systems
+          are transforming industries globally.
+        </p>
+
+        <a href="#" class="btn btn-secondary">Read More</a>
+      </div>
+
+      <div class="blog-card">
+        <h4>Quantum Computing & Financial Markets</h4>
+
+        <p>
+          Understanding the impact of advanced computing
+          on hedge-fund strategies and forecasting.
+        </p>
+
+        <a href="#" class="btn btn-secondary">Read More</a>
+      </div>
+
+      <div class="blog-card">
+        <h4>Physics-Driven Engineering Innovation</h4>
+
+        <p>
+          How computational physics is shaping the future
+          of next-generation technologies.
+        </p>
+
+        <a href="#" class="btn btn-secondary">Read More</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+      <div class="contact-box">
+        <h3>Get In Touch</h3>
+
+        <p style="line-height:1.8;color:#b7c4e0;">
+          Interested in partnerships, investments,
+          enterprise services, or research collaborations?
+          Reach out to our team.
+        </p>
+
+        <br>
+
+        <p>Email: info@quantumnexus.com</p>
+        <p>Phone: +1 (555) 123-4567</p>
+        <p>Location: California, USA</p>
+      </div>
+
+      <div class="contact-box">
+        <form>
+
+          <input type="text" placeholder="Your Name">
+
+          <input type="email" placeholder="Your Email">
+
+          <input type="text" placeholder="Subject">
+
+          <textarea placeholder="Your Message"></textarea>
+
+          <button class="btn btn-primary">
+            Send Message
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Quantum Nexus Technologies.
+    All Rights Reserved.
+  </footer>
+
+</body>
+</html>
+```
